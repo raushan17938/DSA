@@ -4,18 +4,17 @@ public:
         sort(g.begin(), g.end());
         sort(s.begin(), s.end());
 
-        int lg = 0, ls =0, satisfied = 0;
+        int gIndex = 0, sIndex = 0, satisfiedChildren = 0;
 
-        while(lg <  g.size() && ls < s.size()){
-            if(s[ls] >= g[lg]){
-                ls++;
-                lg++;
-                satisfied++;
+        while( gIndex < g.size() && sIndex < s.size()){
+            if(s[sIndex] >= g[gIndex]){
+                gIndex++;
+                sIndex++; 
+                satisfiedChildren++;
             }else{
-                ls++;
+                sIndex++;
             }
         }
-
-        return satisfied;
+        return satisfiedChildren;
     }
 };
